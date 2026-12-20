@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-subtle: #eef0f4;
+  --surface-elevated: #ffffff;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text: #0f172a;
+  --text-muted: #526074;
+  --text-faint: #7a8699;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent-text: #ffffff;
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.12);
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.12);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.11);
+  --orb-core: #2563eb;
+  --orb-glow: rgba(37, 99, 235, 0.28);
+  --orb-speaking: #0d9488;
+  --orb-thinking: #d97706;
+  --orb-hidden: #b91c1c;
+  --shadow-floating: 0 18px 42px -12px rgba(15, 23, 42, 0.18), 0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg: #0c1017;
+  --surface: #131924;
+  --surface-subtle: #192130;
+  --surface-elevated: #1c2536;
+  --border: rgba(226, 232, 240, 0.09);
+  --border-strong: rgba(226, 232, 240, 0.18);
+  --text: #eef2f7;
+  --text-muted: #9aa7ba;
+  --text-faint: #6c7a8f;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-text: #ffffff;
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.15);
+  --orb-core: #3b82f6;
+  --orb-glow: rgba(59, 130, 246, 0.35);
+  --orb-speaking: #14b8a6;
+  --orb-thinking: #f59e0b;
+  --orb-hidden: #ef4444;
+  --shadow-floating: 0 24px 48px -12px rgba(0, 0, 0, 0.62), 0 4px 16px -4px rgba(0, 0, 0, 0.45);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+.dark body {
+  letter-spacing: 0.006em;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth focus ring accessible in both light & dark modes */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+}
+
+/* Compositor-only breathing animation for Pip live orb */
+@keyframes pip-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0.25;
+  }
+}
+
+@keyframes pip-ring-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes highlight-pop {
+  0% {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pip-breathe {
+  animation: pip-breathe 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-pip-spin {
+  animation: pip-ring-spin 3s linear infinite;
+}
+
+.animate-highlight-pop {
+  animation: highlight-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pip-breathe,
+  .animate-pip-spin,
+  .animate-highlight-pop {
+    animation: none;
+  }
+}

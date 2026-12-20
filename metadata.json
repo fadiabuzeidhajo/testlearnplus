@@ -1,0 +1,6 @@
+{
+  "name": "Rigel Learn Plus",
+  "description": "Personal voice and screen learning assistant (Pip) with smart frame gating, privacy controls, screen highlights, helper routing, markdown modes, session summaries, memory, and SM-2 spaced repetition review.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
